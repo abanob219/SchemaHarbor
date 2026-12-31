@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="668" viewBox="0 0 1200 668">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111e32"/><stop offset="1" stop-color="#091320"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#58e3c3"/></marker></defs>
+<rect width="1200" height="668" rx="24" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="44" y="37" width="54" height="54" rx="14" fill="#58e3c3"/><path d="M58 52h27v5H58zm0 10h27v5H58zm0 10h27v5H58z" fill="#102637"/>
+<text x="112" y="72" font-size="32" font-weight="bold" fill="#e6eef8">SchemaHarbor</text>
+<text x="44" y="118" fill="#8ea0b9" font-size="17">A single model registry drives storage, APIs, analytics and retrieval.</text>
+<g fill="#14243a" stroke="#36516e" stroke-width="1.5">
+<rect x="45" y="155" width="316" height="115" rx="14"/><rect x="442" y="155" width="316" height="115" rx="14"/><rect x="839" y="155" width="316" height="115" rx="14"/>
+<rect x="442" y="323" width="316" height="113" rx="14"/>
+<rect x="45" y="505" width="316" height="113" rx="14"/><rect x="442" y="505" width="316" height="113" rx="14"/><rect x="839" y="505" width="316" height="113" rx="14"/>
+</g>
+<g stroke="#58e3c3" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M361 212h72"/><path d="M839 212h-72"/><path d="M600 270v44"/><path d="M600 436v59"/><path d="M488 436v24H203v35"/><path d="M712 436v24h285v35"/></g>
+<g fill="#58e3c3" font-size="13" font-weight="bold">
+<text x="66" y="181">CLIENT A</text><text x="463" y="181">BOUNDARY</text><text x="860" y="181">CLIENT B</text><text x="463" y="349">MODEL LAYER</text>
+<text x="66" y="531">STORAGE</text><text x="463" y="531">QUERY ENGINE</text><text x="860" y="531">SEARCH</text>
+</g>
+<g fill="#e6eef8" font-size="21" font-weight="bold"><text x="66" y="214">FastAPI + console</text><text x="463" y="214">Tenant + role checks</text><text x="860" y="214">Read-only MCP</text><text x="463" y="382">Pydantic registry</text><text x="66" y="564">SQLite WAL</text><text x="463" y="564">Scoped analytics</text><text x="860" y="564">C++ ranker</text></g>
+<g fill="#9cafc7" font-size="14"><text x="66" y="242">CRUD · schema · explorer</text><text x="463" y="242">Auth · projection · limits</text><text x="860" y="242">List · search · group metrics</text><text x="463" y="410">Validation · field classification</text><text x="66" y="592">Atomic versions · audit events</text><text x="463" y="592">Bound parameters · aggregates</text><text x="860" y="592">Feature hash · cosine · top-k</text></g>
+<text x="44" y="647" fill="#8296b0" font-size="13">Local prototype • No unrestricted SQL interface • Private fields excluded from responses</text>
+</g></svg>
