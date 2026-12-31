@@ -1,0 +1,634 @@
+{
+  "dataset": "Synthetic maintenance tickets: 7 repeated templates, fixed generator seed 42",
+  "tickets": 700,
+  "queries": 21,
+  "k": 5,
+  "repeats_per_query": 3,
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "os": "Linux",
+    "machine": "x86_64"
+  },
+  "fts5_in_memory_index_build_ms": 1.8633,
+  "method": "Both rank identical title/description text; TF-IDF recomputes vectors and scans on each query, FTS5 uses a prebuilt in-memory lexical BM25 index. Query times exclude DB extraction for both. Synthetic template labels are exact; one label per query. Stable tie ordering is title order. No native/vector/LLM or production speedup claim.",
+  "summary": {
+    "hashed_tfidf": {
+      "mean_precision_at_5": 0.7143,
+      "mrr_at_5": 0.7833,
+      "median_of_query_medians_ms": 35.7318
+    },
+    "sqlite_fts5_bm25": {
+      "mean_precision_at_5": 0.7619,
+      "mrr_at_5": 0.7619,
+      "median_of_query_medians_ms": 0.0909
+    }
+  },
+  "by_query_set": {
+    "direct": {
+      "hashed_tfidf": {
+        "mean_precision_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "median_of_query_medians_ms": 30.4347
+      },
+      "sqlite_fts5_bm25": {
+        "mean_precision_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "median_of_query_medians_ms": 0.1099
+      }
+    },
+    "paraphrase": {
+      "hashed_tfidf": {
+        "mean_precision_at_5": 0.1429,
+        "mrr_at_5": 0.35,
+        "median_of_query_medians_ms": 43.2617
+      },
+      "sqlite_fts5_bm25": {
+        "mean_precision_at_5": 0.2857,
+        "mrr_at_5": 0.2857,
+        "median_of_query_medians_ms": 0.0214
+      }
+    }
+  },
+  "cases": [
+    {
+      "query_set": "direct",
+      "query": "gateway packet loss",
+      "target": "Gateway offline",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 28.8428,
+        "top5_labels": [
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.1455,
+        "top5_labels": [
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "uplink timeout",
+      "target": "Gateway offline",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 36.1608,
+        "top5_labels": [
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.1123,
+        "top5_labels": [
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline",
+          "Gateway offline"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "fan temperature warning",
+      "target": "Cooling system warning",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 27.9831,
+        "top5_labels": [
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0765,
+        "top5_labels": [
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "cooling vibration",
+      "target": "Cooling system warning",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 28.9976,
+        "top5_labels": [
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.1071,
+        "top5_labels": [
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "disk capacity exceeded",
+      "target": "Storage capacity alert",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 29.661,
+        "top5_labels": [
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0901,
+        "top5_labels": [
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "database storage capacity",
+      "target": "Storage capacity alert",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 28.0042,
+        "top5_labels": [
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.2811,
+        "top5_labels": [
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Storage capacity alert"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "sensor battery depleted",
+      "target": "Sensor battery depleted",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 28.7165,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0806,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "wireless telemetry gap",
+      "target": "Sensor battery depleted",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 27.2558,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0758,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "login expired",
+      "target": "Authentication error",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 31.2084,
+        "top5_labels": [
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.1074,
+        "top5_labels": [
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "authentication session configuration",
+      "target": "Authentication error",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 32.6504,
+        "top5_labels": [
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0999,
+        "top5_labels": [
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Authentication error"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "slow API queue",
+      "target": "Latency regression",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 35.7318,
+        "top5_labels": [
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.1762,
+        "top5_labels": [
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "network latency regression",
+      "target": "Latency regression",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 38.7395,
+        "top5_labels": [
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.2183,
+        "top5_labels": [
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression",
+          "Latency regression"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "backup snapshot",
+      "target": "Backup job failed",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 33.353,
+        "top5_labels": [
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.138,
+        "top5_labels": [
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed"
+        ]
+      }
+    },
+    {
+      "query_set": "direct",
+      "query": "expired database backup",
+      "target": "Backup job failed",
+      "hashed_tfidf": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 77.2867,
+        "top5_labels": [
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.3784,
+        "top5_labels": [
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed",
+          "Backup job failed"
+        ]
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "router stopped responding",
+      "target": "Gateway offline",
+      "hashed_tfidf": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 43.2617,
+        "top5_labels": [
+          "Backup job failed",
+          "Authentication error",
+          "Authentication error",
+          "Latency regression",
+          "Storage capacity alert"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 0.0909,
+        "top5_labels": []
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "cooling unit is overheating",
+      "target": "Cooling system warning",
+      "hashed_tfidf": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 47.4661,
+        "top5_labels": [
+          "Cooling system warning",
+          "Authentication error",
+          "Backup job failed",
+          "Latency regression",
+          "Sensor battery depleted"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0722,
+        "top5_labels": [
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning",
+          "Cooling system warning"
+        ]
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "filesystem nearly full",
+      "target": "Storage capacity alert",
+      "hashed_tfidf": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 41.0249,
+        "top5_labels": [
+          "Latency regression",
+          "Latency regression",
+          "Authentication error",
+          "Authentication error",
+          "Backup job failed"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 0.0127,
+        "top5_labels": []
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "wireless device no longer reporting",
+      "target": "Sensor battery depleted",
+      "hashed_tfidf": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 36.55,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Authentication error",
+          "Backup job failed",
+          "Cooling system warning",
+          "Authentication error"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "median_query_ms": 0.0736,
+        "top5_labels": [
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted",
+          "Sensor battery depleted"
+        ]
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "sign in credentials rejected",
+      "target": "Authentication error",
+      "hashed_tfidf": {
+        "precision_at_5": 0.2,
+        "reciprocal_rank_at_5": 0.2,
+        "median_query_ms": 51.9638,
+        "top5_labels": [
+          "Storage capacity alert",
+          "Storage capacity alert",
+          "Latency regression",
+          "Sensor battery depleted",
+          "Authentication error"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 0.0119,
+        "top5_labels": []
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "endpoint response time increased",
+      "target": "Latency regression",
+      "hashed_tfidf": {
+        "precision_at_5": 0.4,
+        "reciprocal_rank_at_5": 0.25,
+        "median_query_ms": 42.2572,
+        "top5_labels": [
+          "Authentication error",
+          "Authentication error",
+          "Authentication error",
+          "Latency regression",
+          "Latency regression"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 0.0122,
+        "top5_labels": []
+      }
+    },
+    {
+      "query_set": "paraphrase",
+      "query": "nightly recovery copy missing",
+      "target": "Backup job failed",
+      "hashed_tfidf": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 48.7803,
+        "top5_labels": [
+          "Latency regression",
+          "Sensor battery depleted",
+          "Storage capacity alert",
+          "Authentication error",
+          "Authentication error"
+        ]
+      },
+      "sqlite_fts5_bm25": {
+        "precision_at_5": 0.0,
+        "reciprocal_rank_at_5": 0.0,
+        "median_query_ms": 0.0214,
+        "top5_labels": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchemaHarbor | Browser playground</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1323;--panel:#141f32;--line:#2b3c56;--text:#f0f5ff;--muted:#a9bdd6;--teal:#75e6cb;--blue:#86b5ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0c1323,#101c30);color:var(--text);font:16px/1.55 system-ui,sans-serif}a{color:var(--blue)}main{max-width:1190px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:0 0 16px}.brand{font-size:1.2rem;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--teal)}.tag{display:inline-block;font:700 11px/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase;border:1px solid #316e6c;border-radius:99px;padding:5px 9px;color:var(--teal)}.hero{padding:24px 0 16px}h1{font-size:clamp(1.8rem,3.5vw,2.9rem);margin:0;font-weight:800;letter-spacing:-.05em;line-height:1.15}h2{font-size:1.12rem;margin:0 0 12px}.lede{color:var(--muted);max-width:800px}.notice{border-left:3px solid var(--teal);background:#18303b;padding:12px 16px;color:#d5ece9;border-radius:5px;font-size:.9rem}.notice strong{color:#fff}button,input,select{font:inherit;min-height:42px;border:1px solid #41536c;border-radius:7px;padding:8px 12px;background:#142239;color:var(--text)}button{cursor:pointer;font-weight:650}button:hover{background:#223753}button.primary{background:var(--teal);color:#0b2925; border-color:var(--teal)}button.primary:hover{background:#a3f0dd}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-block:20px}.controls label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}.searchBox{flex:1;min-width:175px}.searchBox input{width:100%}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.card p{margin:0;color:var(--muted);font-size:.85rem}.card strong{display:block;font-size:1.75rem;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.3}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.45fr);gap:12px}.tableWrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.78rem;font-weight:650}td small{color:var(--muted);display:block}.badge{display:inline-block;padding:2px 8px;color:var(--teal);border:1px solid #316e6c;border-radius:99px;white-space:nowrap;font-size:.72rem}.actions{display:flex;gap:5px;flex-wrap:wrap}.small{font-size:.78rem;padding:4px 8px;min-height:34px}.barrow{display:grid;grid-template-columns:80px 1fr 32px;gap:8px;align-items:center;font-size:.78rem;margin:10px 0}.track{height:9px;border-radius:7px;overflow:hidden;background:#24354e}.bar{background:var(--teal);display:block;height:100%;border-radius:7px}.subtle{color:var(--muted);font-size:.85rem}.events{list-style:none;padding:0;margin:0}.events li{padding:9px 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}.events b{color:var(--text)}.panelhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pageactions{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:12px 0 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.full{grid-column:1/-1}dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);padding:24px;max-width:540px;width:calc(100% - 30px)}dialog::backdrop{background:#050b15cc}.error{color:#ffb1b1;min-height:1.5em}.footer{font-size:.82rem;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}.hidden{display:none!important}@media(max-width:760px){main{padding:14px}.grid{grid-template-columns:1fr}.cards{gap:7px}.card{padding:10px}.card strong{font-size:1.35rem}.card p{font-size:.72rem}.controls label{flex:1;min-width:120px}.searchBox{flex-basis:100%}.formgrid{grid-template-columns:1fr}.full{grid-column:1}.panelhead{align-items:flex-start;flex-wrap:wrap}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span>◈</span> SchemaHarbor</div><a href="https://github.com/abanob219/SchemaHarbor">Source code ↗</a></header>
+<section class="hero"><span class="tag">Browser playground · v0.1.1</span><h1>Explore model-driven data.</h1><p class="lede">Try creating, editing, organizing and restoring typed synthetic maintenance records. See counts and group totals change with your operations.</p><div class="notice"><strong>Interactive illustration, not the native app.</strong> A browser-only, in-memory implementation inspired by the real local API. No Python, SQLite, C++ ranker, authentication or MCP server runs here. Search uses simple word overlap. Refresh resets all records; never enter real customer data.</div></section>
+<div class="controls"><label>Collection<select id="collection"><option value="tickets">Maintenance tickets</option><option value="assets">Equipment assets</option></select></label><label>Filter<select id="filter"></select></label><label class="searchBox">Search public text<input id="query" autocomplete="off" maxlength="120" placeholder="Try gateway timeout"></label><button id="showDeleted" aria-pressed="false">Show deleted</button><button id="reset">Reset data</button><button id="new" class="primary">+ Create</button></div>
+<div class="cards" aria-live="polite"><div class="card"><p>Matching records</p><strong id="count"></strong></div><div class="card"><p id="sumLabel">Total hours</p><strong id="sum"></strong></div><div class="card"><p id="avgLabel">Average hours</p><strong id="average"></strong></div></div>
+<div class="grid"><section class="box"><div class="panelhead"><h2 id="tableTitle">Records</h2><span id="feedback" role="status" class="subtle"></span></div><div class="tableWrap"><table><thead><tr><th>Record</th><th id="groupColumn">Group</th><th id="measureColumn">Hours</th><th>Revision</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pageactions"><button id="previous" class="small">Previous</button><span id="page" class="subtle"></span><button id="next" class="small">Next</button></div></section>
+<aside><section class="box"><h2>Grouped analytics</h2><p id="groupHint" class="subtle">Count by team, matching records only.</p><div id="chart"></div></section><section class="box" style="margin-top:12px"><h2>Session activity</h2><ul id="audit" class="events"></ul></section></aside></div>
+<footer class="footer">Want the real typed persistence, scoped API and C++ retrieval? <a href="https://github.com/abanob219/SchemaHarbor#quickstart">Install SchemaHarbor locally.</a> · <a href="https://github.com/abanob219/SchemaHarbor/blob/main/docs/retrieval-quality.json">Read reproducible benchmark data.</a> · MIT-licensed educational project with AI assistance.</footer>
+<dialog id="editor"><form id="form"><h2 id="formTitle">Create record</h2><p class="subtle">Synthetic public fields only. Edits require the current revision.</p><div class="formgrid" id="fields"></div><p id="error" class="error" role="alert"></p><div class="pageactions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const definitions={
+ tickets:{title:"Maintenance tickets",name:"title",group:"team",measure:"hours",unit:"h",text:["title","description"],
+ fields:[["title","Title","text"],["description","Description","text"],["team","Team",["network","facilities","platform","operations"]],["priority","Priority",["low","medium","high","critical"]],["status","Status",["open","triage","resolved"]],["hours","Hours","number"]]},
+ assets:{title:"Equipment assets",name:"label",group:"site",measure:"cost",unit:"$",text:["label","kind","site"],
+ fields:[["label","Label","text"],["kind","Kind",["sensor","gateway","server","workstation"]],["site","Site",["north","south","east"]],["cost","Cost ($)","number"]]}
+};
+const templates=[["Gateway offline","Network uplink timeout gateway packet loss","network"],["Cooling system warning","Cooling fan vibration temperature warning","facilities"],["Storage capacity alert","Database storage disk capacity exceeded","platform"],["Sensor battery depleted","Wireless sensor battery low telemetry gap","facilities"],["Authentication error","Service login session expired configuration","platform"],["Latency regression","API slow request queue network latency","network"],["Backup job failed","Database backup expired snapshot storage","platform"]];
+let data,events,idSequence,editing=null,page=1,deletedMode=false;
+const pageSize=8, num=new Intl.NumberFormat("en-US",{maximumFractionDigits:1}), currency=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const collection=()=>$("collection").value, def=()=>definitions[collection()];
+function createSeed(){
+ idSequence=1;events=[];data={tickets:[],assets:[]};
+ for(let i=0;i<42;i++){const [title,description,team]=templates[i%templates.length];data.tickets.push({id:idSequence++,revision:1,deleted:false,title:title+" · "+String(i+1).padStart(3,"0"),description,team,priority:["medium","low","high","critical"][i%4],status:["open","triage","resolved"][i%3],hours:((i*17%180)+5)/10});}
+ for(let i=0;i<12;i++){const kind=["gateway","sensor","server","workstation"][i%4];data.assets.push({id:idSequence++,revision:1,deleted:false,label:kind[0].toUpperCase()+kind.slice(1)+" "+String(i+1).padStart(3,"0"),kind,site:["north","south","east"][i%3],cost:120+i*127});}
+ events.unshift({op:"Seeded",name:"54 synthetic records",revision:"—"});page=1;deletedMode=false;$("query").value="";$("showDeleted").setAttribute("aria-pressed","false");$("showDeleted").textContent="Show deleted";configureFilter();render();
+}
+const words=s=>new Set(String(s).toLowerCase().match(/[a-z0-9]+/g)||[]);
+function matching(){
+ const d=def(), query=words($("query").value), group=$("filter").value;
+ return data[collection()].filter(r=>r.deleted===deletedMode&&(!group||r[d.group]===group)).map(r=>{
+  const body=words(d.text.map(f=>r[f]).join(" "));let score=0;query.forEach(w=>{if(body.has(w))score++});return {r,score};
+ }).filter(x=>query.size===0||x.score>0).sort((a,b)=>b.score-a.score||a.r.id-b.r.id).map(x=>x.r);
+}
+function configureFilter(){
+ const d=def();$("filter").replaceChildren(new Option("All "+d.group+"s",""));
+ const values=Array.from(new Set(data[collection()].map(r=>r[d.group]))).sort();
+ values.forEach(v=>$("filter").append(new Option(v,v)));
+}
+function note(op,row){events.unshift({op,name:row[def().name],revision:row.revision});events=events.slice(0,8);}
+function element(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function format(v){return def().unit==="$"?currency.format(v):num.format(v)+" h";}
+function action(text,fn){const b=element("button",text,"small");b.type="button";b.addEventListener("click",fn);return b;}
+function render(){
+ const d=def(),rows=matching(),total=rows.reduce((a,r)=>a+r[d.measure],0);
+ $("count").textContent=num.format(rows.length);$("sum").textContent=format(total);$("average").textContent=format(rows.length?total/rows.length:0);
+ $("sumLabel").textContent="Total "+d.measure;$("avgLabel").textContent="Average "+d.measure;$("groupColumn").textContent=d.group;$("measureColumn").textContent=d.measure;$("tableTitle").textContent=d.title+(deletedMode?" · deleted":"");
+ const pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pages);$("page").textContent=page+" / "+pages;$("previous").disabled=page===1;$("next").disabled=page===pages;
+ const tbody=$("rows");tbody.replaceChildren();
+ rows.slice((page-1)*pageSize,page*pageSize).forEach(r=>{
+  const tr=element("tr"),name=element("td",r[d.name]);name.append(element("small",collection()==="tickets"?r.status+" · "+r.priority:r.kind));tr.append(name,element("td",r[d.group]),element("td",format(r[d.measure])));
+  const rev=element("td");rev.append(element("span","r"+r.revision,"badge"));tr.append(rev);const td=element("td"),buttons=element("div",undefined,"actions");
+  if(r.deleted){buttons.append(action("Restore",()=>transition(r,false)));}else{buttons.append(action("Edit",()=>openEditor(r)),action("Delete",()=>transition(r,true)));}
+  td.append(buttons);tr.append(td);tbody.append(tr);
+ });
+ if(!rows.length){const tr=element("tr"),td=element("td","No matching records. Clear your filters or try a different search.");td.colSpan=5;tr.append(td);tbody.append(tr);}
+ $("groupHint").textContent="Count by "+d.group+" · matches only.";const buckets=new Map();rows.forEach(r=>buckets.set(r[d.group],(buckets.get(r[d.group])||0)+1));const chart=$("chart");chart.replaceChildren();
+ for(const [g,count] of [...buckets.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))){const chartrow=element("div",undefined,"barrow"),track=element("div",undefined,"track"),bar=element("i",undefined,"bar");bar.style.width=((count/Math.max(1,rows.length))*100)+"%";track.append(bar);chartrow.append(element("span",g),track,element("span",String(count)));chart.append(chartrow);}
+ if(!buckets.size)chart.append(element("p","No groups to display.","subtle"));
+ const audit=$("audit");audit.replaceChildren();events.forEach(e=>{const li=element("li");li.append(element("b",e.op+" · "),document.createTextNode(e.name+" · rev "+e.revision));audit.append(li);});
+}
+function transition(r,deleted){r.deleted=deleted;r.revision++;note(deleted?"Deleted":"Restored",r);$("feedback").textContent=deleted?"Record soft-deleted.":"Record restored.";render();}
+function openEditor(row){
+ editing=row?{id:row.id,revision:row.revision,collection:collection()}:null;$("formTitle").textContent=row?"Edit record · r"+row.revision:"Create record";$("error").textContent="";const fields=$("fields");fields.replaceChildren();
+ for(const [key,label,kind] of def().fields){const lbl=element("label",label),input=element(Array.isArray(kind)?"select":"input");input.name=key;input.id="field-"+key;
+ if(Array.isArray(kind)){kind.forEach(v=>input.append(new Option(v,v)));if(row)input.value=row[key];}
+ else{input.type=kind;input.required=key!=="description";if(kind==="number"){input.min="0";input.max=key==="hours"?"10000":"1000000000";input.step="0.01";input.value=row?row[key]:"0";}else{input.maxLength=key==="description"?1200:180;input.value=row?row[key]:"";}}
+ if(key==="title"||key==="label"||key==="description")lbl.className="full";lbl.append(input);fields.append(lbl);}
+ $("editor").showModal();
+}
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();const d=def(),values={};for(const [key,,kind] of d.fields){const v=$("field-"+key).value;values[key]=kind==="number"?Number(v):v.trim();}
+ if(!values[d.name]||!Number.isFinite(values[d.measure])||values[d.measure]<0){$("error").textContent="Supply a nonempty name and a valid nonnegative number.";return;}
+ if(editing){const r=data[editing.collection].find(r=>r.id===editing.id);if(!r||r.deleted||r.revision!==editing.revision){$("error").textContent="Record changed; reopen it to edit the latest revision.";return;}
+ const changed=Object.entries(values).some(([k,v])=>r[k]!==v);if(changed){Object.assign(r,values);r.revision++;note("Updated",r);}$("feedback").textContent=changed?"Record updated.":"No fields changed.";
+ }else{const r={id:idSequence++,revision:1,deleted:false,...values};data[collection()].unshift(r);note("Created",r);deletedMode=false;$("showDeleted").setAttribute("aria-pressed","false");$("showDeleted").textContent="Show deleted";$("query").value="";configureFilter();page=1;$("feedback").textContent="Record created.";}
+ $("editor").close();render();
+});
+$("collection").addEventListener("change",()=>{$("query").value="";configureFilter();page=1;deletedMode=false;$("showDeleted").setAttribute("aria-pressed","false");$("showDeleted").textContent="Show deleted";$("feedback").textContent="";render();});
+$("filter").addEventListener("change",()=>{page=1;render();});$("query").addEventListener("input",()=>{page=1;render();});
+$("previous").addEventListener("click",()=>{page--;render();});$("next").addEventListener("click",()=>{page++;render();});
+$("showDeleted").addEventListener("click",()=>{deletedMode=!deletedMode;page=1;$("showDeleted").setAttribute("aria-pressed",String(deletedMode));$("showDeleted").textContent=deletedMode?"Show active":"Show deleted";render();});
+$("reset").addEventListener("click",()=>{createSeed();$("feedback").textContent="Demo reset.";});
+$("new").addEventListener("click",()=>openEditor(null));$("cancel").addEventListener("click",()=>$("editor").close());
+createSeed();
+</script></body></html>
