@@ -1,0 +1,14 @@
+{
+  "synthetic_tickets": 2000,
+  "synthetic_assets": 400,
+  "feature_dimensions": 128,
+  "seed_ms": 1718.561,
+  "aggregate_median_ms": 6.361,
+  "python_ranking_median_ms": 40.364,
+  "native_subprocess_ranking_median_ms": 139.807,
+  "end_to_end_native_search_median_ms": 272.77,
+  "top10_identical": true,
+  "max_score_difference": 1.1102230246251565e-16,
+  "top10_gateway_titles": 10,
+  "method": "warm local SQLite, fixed synthetic generator seed 42; subprocess timing includes serialization and startup; no speedup claim"
+}
