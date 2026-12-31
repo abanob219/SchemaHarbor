@@ -1,16 +1,41 @@
 [build-system]
-requires=["setuptools>=68"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="schemaharbor"
-version="0.1.0"
-description="Typed local document platform with scoped retrieval and analytics"
-requires-python=">=3.11"
-dependencies=["fastapi>=0.115,<1","pydantic>=2.9,<3","uvicorn>=0.30,<1","mcp>=1.12,<2"]
+name = "schemaharbor"
+version = "0.1.1"
+description = "Typed local document platform with scoped retrieval and analytics"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.9,<3",
+    "uvicorn>=0.30,<1",
+    "mcp>=1.12,<2",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Database",
+]
+
+[project.urls]
+Repository = "https://github.com/abanob219/SchemaHarbor"
+Issues = "https://github.com/abanob219/SchemaHarbor/issues"
+
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1", "playwright>=1.47,<2"]
+
 [project.scripts]
-schemaharbor="schemaharbor.__main__:main"
-schemaharbor-mcp="schemaharbor.mcp_server:main"
+schemaharbor = "schemaharbor.__main__:main"
+schemaharbor-mcp = "schemaharbor.mcp_server:main"
+
 [tool.setuptools.package-data]
-schemaharbor=["dashboard.html"]
+schemaharbor = ["dashboard.html"]
+
 [tool.setuptools.packages.find]
-include=["schemaharbor*"]
+include = ["schemaharbor*"]

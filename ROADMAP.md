@@ -11,6 +11,12 @@ This is an early-stage local prototype, not a promise of production support. Ite
 - [x] C++20 bounded top-k, Python reference and read-only MCP
 - [x] Unit, browser and benchmark checks
 
+## v0.1.1: usability iteration
+
+- [x] Compiler-free wheel and CLI, including explicit Python-only flag
+- [x] Browser-only interactive playground (synthetic records)
+- [x] Reproducible FTS5 BM25 lexical reference benchmark
+
 ## Small contributions
 
 - [ ] Add a third validated example model and a short guide to registering it.
@@ -21,7 +27,8 @@ This is an early-stage local prototype, not a promise of production support. Ite
 ## Larger engineering questions
 
 - [ ] Evaluate a persistent native worker or binary ranking protocol against the existing reference; measure process overhead separately.
-- [ ] Explore SQLite FTS5 as a lexical retrieval baseline, with a recall and latency comparison.
+- [x] Compare SQLite FTS5 BM25 with scanned TF-IDF on direct and paraphrased synthetic probes; see [measurements](docs/retrieval-quality.json).
+- [ ] Evaluate production-representative corpora and whether a durable FTS5 index should be an optional backend.
 - [ ] Explore model migration and schema-version reconciliation.
 - [ ] Review requirements for production deployment; authentication, encryption, resource limits, and operational security need separate engineering work.
 

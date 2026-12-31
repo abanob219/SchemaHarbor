@@ -9,13 +9,13 @@ git clone https://github.com/abanob219/SchemaHarbor.git
 cd SchemaHarbor
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install ".[test]"
 make all
 make test
 python -m schemaharbor demo --rows 1000
 ```
 
-Open http://127.0.0.1:8795 and use the locally generated demo key. Only synthetic data should be used in development examples.
+Open http://127.0.0.1:8795 and use the locally generated demo key. If you lack a C++ compiler, skip `make all` and `make test`, then run `schemaharbor demo --python-only` instead. CI tests both the native and Python-only wheel paths separately. Only synthetic data should be used in development examples.
 
 ## Contribution checklist
 
