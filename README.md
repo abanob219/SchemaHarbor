@@ -6,6 +6,12 @@
 
 It is inspired by the model-driven application-data category illustrated by [Beanie](https://github.com/BeaniePlatform/beanie), not a fork, clone, or replacement. Beanie's source was not reused. This project was developed with AI assistance as a portfolio learning project.
 
+## Live console
+
+![SchemaHarbor dashboard with synthetic tickets and C++ retrieval](docs/images/dashboard.png)
+
+*Actual screenshot captured by the passing Chromium integration in [GitHub Actions](https://github.com/abanob219/SchemaHarbor/actions/runs/52879108401), using 1,000 synthetic tickets.*
+
 ## What you can do
 
 | Layer | Implemented |
@@ -75,7 +81,7 @@ python -m playwright install chromium
 PYTHONPATH=. python scripts/screenshot.py
 ```
 
-The local development executor lacked a Chromium executable; the HTTP and native tests were run locally, but the browser screenshot check was not verified there. CI runs the browser check separately and uploads its screenshot as a workflow artifact.
+The HTTP and native tests passed locally, and both unit and Chromium browser jobs passed on GitHub Actions. The browser test verified model switching, live aggregates, C++ search and pagination; the captured dashboard is shown above.
 
 ## Design notes
 
