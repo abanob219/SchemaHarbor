@@ -6,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any
 import json
+from . import __version__
 from .access import Access
 from .errors import HarborError, Forbidden, Invalid
 from .retrieval import search
@@ -16,7 +17,7 @@ class Change(BaseModel):
     changes:dict[str,Any]
 
 def build_app(store,access:Access, executable=None):
-    app=FastAPI(title="SchemaHarbor | Model-driven data platform",version="0.1.0")
+    app=FastAPI(title="SchemaHarbor | Model-driven data platform",version=__version__)
     def identity(authorization:str|None=Header(default=None)):
         if not authorization or not authorization.startswith("Bearer "): raise Forbidden("Bearer credential required")
         return access.authenticate(authorization[7:])
@@ -32,7 +33,7 @@ def build_app(store,access:Access, executable=None):
         if not isinstance(v,dict): raise Invalid("filters must be an object")
         return v
     @app.get("/health")
-    def health(): return {"status":"ok","version":"0.1.0"}
+    def health(): return {"status":"ok","version":__version__}
     @app.get("/",response_class=HTMLResponse)
     def home(): return Path(__file__).with_name("dashboard.html").read_text()
     @app.get("/api/models")
